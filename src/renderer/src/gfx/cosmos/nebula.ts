@@ -29,7 +29,7 @@ ${NOISE_GLSL}
 void main() {
   vec4 v = uInvProj * vec4(vNdc, 1.0, 1.0);
   vec3 dir = normalize(uCamRot * normalize(v.xyz / v.w));
-  float t = uTime * (0.012 + 0.02 * uEnergy);
+  float t = uTime; // flow phase, accumulated on the CPU so it never runs backwards
   vec3 p = dir * 2.4 + vec3(4.0, 1.0, 2.0);
   // domain warp: the nebula folds on itself, slowly
   vec3 q = vec3(fbm3(p + vec3(0.0, 0.0, t)), fbm3(p + vec3(5.2, 1.3, -t)), fbm3(p * 1.3 + vec3(-3.1, 7.7, t * 0.7)));

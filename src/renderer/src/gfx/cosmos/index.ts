@@ -148,6 +148,7 @@ export class Cosmos {
   }
 
   private time = 0;
+  private nebulaFlow = 0;
 
   resize(w: number, h: number, dpr: number): void {
     this.camera.aspect = w / h;
@@ -205,6 +206,8 @@ export class Cosmos {
     nu.uHue.value = this.curHue;
     nu.uWarp.value = warp;
     nu.uFlash.value = this.flash * fx;
+    // time × speed would rewind the clouds whenever the music gets quieter: integrate the speed instead
+    this.nebulaFlow += dt * slow * (0.012 + 0.02 * r.energy * fx);
     this.stars.update(time * slow, dt, this.camera.position, pixel, { beat: r.beat * fx, warp, energy: r.energy * fx });
     this.planet.update(time * slow, { bass: r.bass * fx, beat: r.beat * fx });
     this.galaxy.update(time * slow, proj);
@@ -213,6 +216,6 @@ export class Cosmos {
   }
 
   renderNebula(renderer: THREE.WebGLRenderer): void {
-    this.nebula.render(renderer, this.camera, this.time * (this.reducedMotion ? 0.3 : 1));
+    this.nebula.render(renderer, this.camera, this.nebulaFlow);
   }
 }

@@ -2,7 +2,7 @@
   "name": "chud-tiles",
   "productName": "Chud Tiles",
   "desktopName": "chud-tiles.desktop",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Jeu de rythme qui transforme votre musique (YouTube Music, fichiers locaux) en partition jouable",
   "private": true,
   "main": "out/main/index.js",
